@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aspirin",
+    "text": "Aspirin (acetylsalicylic acid) SMILES: CC(=O)OC1=CC=CC=C1C(=O)O. It is a non-steroidal anti-inflammatory drug (NSAID) used to reduce pain, fever, and inflammation. Low doses are also used to prevent blood clots and reduce the risk of heart attack.",
+    "metadata": {"name": "Aspirin", "category": "NSAID", "smiles": "CC(=O)OC1=CC=CC=C1C(=O)O"}
+  },
+  {
+    "id": "caffeine",
+    "text": "Caffeine SMILES: CN1C=NC2=C1C(=O)N(C(=O)N2C)C. A central nervous system stimulant of the methylxanthine class. Commonly found in coffee, tea, and many soft drinks. It blocks adenosine receptors, producing a wakefulness effect.",
+    "metadata": {"name": "Caffeine", "category": "Stimulant", "smiles": "CN1C=NC2=C1C(=O)N(C(=O)N2C)C"}
+  },
+  {
+    "id": "ibuprofen",
+    "text": "Ibuprofen SMILES: CC(C)CC1=CC=C(C=C1)C(C)C(=O)O. An NSAID used for treating pain, fever, and inflammation. It works by inhibiting cyclooxygenase (COX) enzymes, reducing prostaglandin synthesis.",
+    "metadata": {"name": "Ibuprofen", "category": "NSAID", "smiles": "CC(C)CC1=CC=C(C=C1)C(C)C(=O)O"}
+  },
+  {
+    "id": "paracetamol",
+    "text": "Paracetamol (acetaminophen) SMILES: CC(=O)NC1=CC=C(C=C1)O. A widely used analgesic and antipyretic. Unlike NSAIDs, it has minimal anti-inflammatory effect. Overdose can cause severe liver damage.",
+    "metadata": {"name": "Paracetamol", "category": "Analgesic", "smiles": "CC(=O)NC1=CC=C(C=C1)O"}
+  },
+  {
+    "id": "ethanol",
+    "text": "Ethanol SMILES: CCO. A simple primary alcohol. Used as a solvent, fuel, and as the intoxicating agent in alcoholic beverages. Acts as a CNS depressant.",
+    "metadata": {"name": "Ethanol", "category": "Alcohol", "smiles": "CCO"}
+  },
+  {
+    "id": "glucose",
+    "text": "Glucose SMILES: OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O. A simple sugar (monosaccharide) and a primary energy source for cells. Central to glycolysis and cellular respiration.",
+    "metadata": {"name": "Glucose", "category": "Carbohydrate", "smiles": "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O"}
+  },
+  {
+    "id": "benzene",
+    "text": "Benzene SMILES: c1ccccc1. An aromatic hydrocarbon with a six-carbon ring. A fundamental building block in organic chemistry. Classified as a human carcinogen — handle with care.",
+    "metadata": {"name": "Benzene", "category": "Aromatic Hydrocarbon", "smiles": "c1ccccc1"}
+  },
+  {
+    "id": "penicillin-g",
+    "text": "Penicillin G SMILES: CC1(C)S[C@@H]2[C@H](NC(=O)Cc3ccccc3)C(=O)N2[C@H]1C(=O)O. A beta-lactam antibiotic active against many Gram-positive bacteria. Works by inhibiting bacterial cell wall synthesis.",
+    "metadata": {"name": "Penicillin G", "category": "Antibiotic", "smiles": "CC1(C)S[C@@H]2[C@H](NC(=O)Cc3ccccc3)C(=O)N2[C@H]1C(=O)O"}
+  },
+  {
+    "id": "dopamine",
+    "text": "Dopamine SMILES: NCCc1ccc(O)c(O)c1. A neurotransmitter playing key roles in reward, motivation, and motor control. Dysregulation is linked to Parkinson's disease and schizophrenia.",
+    "metadata": {"name": "Dopamine", "category": "Neurotransmitter", "smiles": "NCCc1ccc(O)c(O)c1"}
+  },
+  {
+    "id": "serotonin",
+    "text": "Serotonin SMILES: NCCc1c[nH]c2ccc(O)cc12. A neurotransmitter involved in mood, appetite, and sleep regulation. SSRIs increase synaptic serotonin and are used to treat depression.",
+    "metadata": {"name": "Serotonin", "category": "Neurotransmitter", "smiles": "NCCc1c[nH]c2ccc(O)cc12"}
+  },
+  {
+    "id": "gostar-note-1",
+    "text": "GOSTAR-like note: Compound activity records often associate a SMILES structure with bioassay results (IC50, Ki) against a target protein. Retrieval-augmented systems can fetch the most relevant activity notes for a queried structure.",
+    "metadata": {"name": "GOSTAR Note", "category": "Database Concept"}
+  },
+  {
+    "id": "gostar-note-2",
+    "text": "Structure-activity relationship (SAR) describes how chemical structure changes affect biological activity. Small modifications to a SMILES (e.g., adding a methyl group) can drastically change potency or selectivity.",
+    "metadata": {"name": "SAR Concept", "category": "Cheminformatics"}
+  }
+]

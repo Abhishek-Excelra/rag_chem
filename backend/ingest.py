@@ -1,0 +1,42 @@
+"""
+Ingestion script.
+
+Reads `data/sample_docs.json`, embeds each document via Ollama, and stores
+everything in a local ChromaDB collection.
+
+Run once (or after editing the JSON):
+
+    python ingest.py
+"""
+
+import json
+from pathlib import Path
+
+from app.services.embeddings import embed_texts
+from app.rag.vector_store import add_documents, get_collection
+
+
+DATA_FILE = Path(__file__).parent / "data" / "sample_docs.json"
+
+
+def main() -> None:
+    print(f"Loading docs from {DATA_FILE}")
+    with DATA_FILE.open("r", encoding="utf-8") as f:
+        docs = json.load(f)
+
+    ids = [d["id"] for d in docs]
+    texts = [d["text"] for d in docs]
+    metas = [d.get("metadata", {}) for d in docs]
+
+    print(f"Embedding {len(texts)} documents via Ollama... (this may take a moment)")
+    vectors = embed_texts(texts)
+
+    print("Writing to ChromaDB...")
+    add_documents(ids=ids, texts=texts, embeddings=vectors, metadatas=metas)
+
+    count = get_collection().count()
+    print(f"Done. Collection now contains {count} documents.")
+
+
+if __name__ == "__main__":
+    main()
