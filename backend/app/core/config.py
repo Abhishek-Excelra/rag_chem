@@ -2,8 +2,14 @@
 Application configuration.
 
 Loads environment variables from a `.env` file (see `.env.example`).
-Keeping config in one place makes it easy to swap models or paths
-without touching the rest of the code.
+Why centralize?  So you can swap the LLM, the embedding model, the
+Chroma path or the frontend origin without editing source code.
+
+How `pydantic-settings` works:
+  Each class attribute below maps to an env var with the same name
+  (case-insensitive). Defaults are used if the env var is missing.
+  Example: setting `OLLAMA_LLM_MODEL=deepseek-r1:8b` in `.env` will
+  override `ollama_llm_model` here.
 """
 
 from pydantic_settings import BaseSettings, SettingsConfigDict

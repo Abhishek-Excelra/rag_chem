@@ -1,12 +1,23 @@
 """
 Embeddings service.
 
-An *embedding* converts text into a fixed-length list of floats (a vector)
-that captures meaning. Texts with similar meaning produce vectors that are
-close to each other in that high-dimensional space.
+What's an embedding (in 30 seconds)?
+  Take a piece of text -> run it through a small neural network ->
+  get back a fixed-length list of floats (typically 384 / 768 / 1024
+  numbers). That list is a "point" in a high-dimensional space, and
+  pieces of text with similar meaning land near each other.
 
-Here we use Ollama's local embedding model (e.g. `nomic-embed-text`) via
-LangChain's `OllamaEmbeddings` wrapper. No cloud calls, no API keys.
+  "aspirin"           -> [ 0.12, -0.04, 0.88, ... ]   (~768 dims)
+  "acetylsalicylic"   -> [ 0.11, -0.03, 0.85, ... ]   <- nearby
+  "Eiffel Tower"      -> [-0.42,  0.71, 0.02, ... ]   <- far away
+
+Why two functions (embed_documents vs embed_query)?
+  Some embedding models internally treat documents and queries
+  slightly differently (different prefix tokens). LangChain exposes
+  both modes; we use them consistently — documents at ingest time,
+  queries at search time.
+
+We use Ollama locally so this all runs offline, no API keys.
 """
 
 from functools import lru_cache

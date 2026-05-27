@@ -1,11 +1,25 @@
 """
-Ingestion script.
+Ingestion script — run this BEFORE starting the API for the first time.
 
-Reads `data/sample_docs.json`, embeds each document via Ollama, and stores
-everything in a local ChromaDB collection.
+What it does (the "indexing" half of RAG):
 
-Run once (or after editing the JSON):
+    data/sample_docs.json
+            │  read JSON
+            ▼
+    list of texts ────────────► Ollama embedder ─► list of vectors
+                                                       │
+                                                       ▼
+                                          ChromaDB collection
+                                          (saved to ./chroma_db/)
 
+After this script runs once, the API can answer queries by searching
+that collection. You only need to re-run ingest when:
+  - you edit data/sample_docs.json
+  - you change the embedding model (different model = different vector
+    space; you must re-embed everything)
+  - you delete the chroma_db/ folder
+
+Run with:
     python ingest.py
 """
 

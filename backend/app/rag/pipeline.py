@@ -1,12 +1,31 @@
 """
-The RAG pipeline — this is the heart of the project.
+============================================================
+   THE HEART OF RAG  ⬅  read this carefully
+============================================================
+RAG = Retrieval-Augmented Generation. The idea is simple:
 
-Flow:
-  1. embed the user query
-  2. retrieve top-K similar documents from ChromaDB
-  3. build a prompt with the retrieved context
-  4. send prompt to the local Ollama LLM
-  5. return the answer + the documents we used
+  "LLMs are good at writing language but don't know YOUR data.
+   So before asking the LLM, fetch relevant snippets from
+   your own knowledge base and paste them into the prompt."
+
+Three stages happen here:
+
+  RETRIEVAL                          GENERATION
+  ┌────────────────────┐             ┌──────────────────┐
+  │ user query         │             │ prompt = system  │
+  │   │ embed_query    │             │   + context docs │
+  │   ▼                │             │   + user query   │
+  │ query vector       │             │   │              │
+  │   │ similarity     │             │   ▼              │
+  │   ▼                │ ─────────►  │ Ollama LLM       │
+  │ top-K documents    │   context   │   │              │
+  └────────────────────┘             │   ▼ answer text  │
+                                     └──────────────────┘
+
+Functions in this file mirror those steps:
+  retrieve()      -> embed + vector search
+  build_prompt()  -> stitch context + question
+  answer()        -> orchestrate everything (the function the API calls)
 """
 
 from typing import List, Dict, Any
@@ -26,19 +45,45 @@ SYSTEM_INSTRUCTIONS = (
 
 
 def retrieve(query: str, top_k: int | None = None) -> List[Dict[str, Any]]:
-    """Step 1 + 2: embed the query and fetch nearest documents."""
+    """
+    RETRIEVAL step.
+
+    1. Turn the user's text into a vector (embedding).
+    2. Ask ChromaDB for the K closest stored vectors.
+
+    Why? Because the LLM has no idea what's in our database. We need
+    to *find* the relevant facts first and feed them in as context.
+    """
     k = top_k or settings.top_k
-    query_vec = embed_query(query)
-    return similarity_search(query_vec, top_k=k)
+    query_vec = embed_query(query)              # text -> [0.12, -0.04, ...]
+    return similarity_search(query_vec, top_k=k)  # nearest neighbors
 
 
 def build_prompt(query: str, docs: List[Dict[str, Any]]) -> str:
-    """Step 3: stitch system instructions + retrieved context + question."""
+    """
+    PROMPT-ASSEMBLY step.
+
+    A "prompt" is just the big string we send to the LLM. The structure
+    we use here is a common RAG template:
+
+        <system instructions>
+        === Context ===
+        [Doc 1] ...
+        [Doc 2] ...
+        === Question ===
+        <user query>
+        === Answer ===
+
+    The LLM then continues writing after "=== Answer ===".
+    Putting retrieved docs INSIDE the prompt is what "augments" the
+    generation — that's the 'A' in RAG.
+    """
     if docs:
         context_block = "\n\n".join(
             f"[Doc {i+1}] {d['text']}" for i, d in enumerate(docs)
         )
     else:
+        # No matches: tell the model explicitly so it doesn't hallucinate.
         context_block = "(no relevant documents found)"
 
     return (
@@ -50,8 +95,13 @@ def build_prompt(query: str, docs: List[Dict[str, Any]]) -> str:
 
 
 def answer(query: str) -> Dict[str, Any]:
-    """Run the full RAG flow and return answer + sources."""
-    docs = retrieve(query)                  # retrieval
-    prompt = build_prompt(query, docs)      # prompt assembly
-    text = generate(prompt)                 # generation
+    """
+    Orchestrator. This is what the HTTP endpoint calls.
+
+    Returns both the final answer AND the documents we retrieved, so
+    the frontend can show "sources" (great for debugging and trust).
+    """
+    docs = retrieve(query)                  # 1. retrieval
+    prompt = build_prompt(query, docs)      # 2. prompt assembly
+    text = generate(prompt)                 # 3. generation (LLM call)
     return {"answer": text, "retrieved": docs}
